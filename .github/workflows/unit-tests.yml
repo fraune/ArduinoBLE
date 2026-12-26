@@ -29,6 +29,7 @@ jobs:
         with:
           runtime-paths: |
             - extras/test/build/bin/TEST_TARGET_UUID
+            - extras/test/build/bin/TEST_TARGET_GATT
             - extras/test/build/bin/TEST_TARGET_DISC_DEVICE
             - extras/test/build/bin/TEST_TARGET_ADVERTISING_DATA
           coverage-exclude-paths: |
