@@ -72,28 +72,28 @@ void GATTClass::end()
 {
   if (_genericAccessService && _genericAccessService->release() == 0) {
     delete(_genericAccessService);
-    _genericAccessService = NULL;
   }
+  _genericAccessService = NULL;
 
   if (_deviceNameCharacteristic && _deviceNameCharacteristic->release() == 0) {
     delete(_deviceNameCharacteristic);
-    _deviceNameCharacteristic = NULL;
   }
+  _deviceNameCharacteristic = NULL;
 
   if (_appearanceCharacteristic && _appearanceCharacteristic->release() == 0) {
     delete(_appearanceCharacteristic);
-    _appearanceCharacteristic = NULL;
   }
+  _appearanceCharacteristic = NULL;
 
   if (_genericAttributeService && _genericAttributeService->release() == 0) {
     delete(_genericAttributeService);
-    _genericAttributeService = NULL;
   }
+  _genericAttributeService = NULL;
 
   if (_servicesChangedCharacteristic && _servicesChangedCharacteristic->release() == 0) {
     delete(_servicesChangedCharacteristic);
-    _servicesChangedCharacteristic = NULL;
   }
+  _servicesChangedCharacteristic = NULL;
 
   clearAttributes();
 }
@@ -188,6 +188,12 @@ void GATTClass::addService(BLELocalService* service)
 
 void GATTClass::clearAttributes()
 {
+  // clear the services first, releasing the attributes can delete them
+  for (unsigned int i = 0; i < _services.size(); i++) {
+    _services.get(i)->clear();
+  }
+  _services.clear();
+
   for (unsigned int i = 0; i < attributeCount(); i++) {
     BLELocalAttribute* a = attribute(i);
 
@@ -196,12 +202,6 @@ void GATTClass::clearAttributes()
     }
   }
   _attributes.clear();
-
-  for (unsigned int i = 0; i < _services.size(); i++) {
-    _services.get(i)->clear();
-  }
-  _services.clear();
-
 }
 
 #if !defined(FAKE_GATT)
